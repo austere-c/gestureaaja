@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Gesture Recognition (Web Version)</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background-color: #222;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    #container {
+      position: relative;
+      width: 640px;
+      height: 480px;
+    }
+    /* Sembunyikan video aslinya, kita hanya butuh datanya */
+    #webcam {
+      display: none;
+    }
+    /* Tampilkan canvas tempat kita menggambar */
+    #output_canvas {
+      width: 640px;
+      height: 480px;
+      background-color: #000;
+      border-radius: 8px;
+    }
+    h1 {
+      color: #00ff00;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Deteksi Gestur Tangan</h1>
+  <p>Tunjukkan gestur: 1, 2, 5 (terbuka), atau kepalan.</p>
+
+  <div id="container">
+    <video id="webcam" autoplay playsinline></video>
+    <canvas id="output_canvas"></canvas>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils@0.3/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils@0.3/drawing_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4/hands.js" crossorigin="anonymous"></script>
+
+  <script src="app.js"></script>
+</body>
+</html>
